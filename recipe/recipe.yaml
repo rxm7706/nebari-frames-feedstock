@@ -11,6 +11,7 @@ package:
 source:
   url: https://github.com/nebari-dev/nebari-frames/archive/refs/tags/v${{ version }}.tar.gz
   sha256: 9067f3cc160ec3b96a9e9ce43cc1ebdb8298957e331e8b0f02128459a435ba63
+  target_directory: src
 
 build:
   number: 0
@@ -18,7 +19,8 @@ build:
     env:
       GOTOOLCHAIN: local
     content:
-      - go-licenses save ./cli --save_path library_licenses
+      - cd src
+      - go-licenses save ./cli --save_path ../library_licenses
       - if: unix
         then: go build -v -trimpath -o $PREFIX/bin/frames -ldflags="-s -w -X github.com/nebari-dev/nebari-frames/cli/cmd.version=${{ version }}" ./cli
         else: go build -v -trimpath -o %LIBRARY_BIN%\frames.exe -ldflags="-s -w -X github.com/nebari-dev/nebari-frames/cli/cmd.version=${{ version }}" ./cli
@@ -62,10 +64,9 @@ about:
     image and Helm chart and are not part of this package.
   license: Apache-2.0
   license_file:
-    - LICENSE
+    - src/LICENSE
     - library_licenses/
 
 extra:
   recipe-maintainers:
     - rxm7706
-    - killua156
